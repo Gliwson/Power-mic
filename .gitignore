@@ -6,3 +6,8 @@
 /powerTest.iml
 /target/sonar/report-task.txt
 /target/sonar/.sonar_lock
+.env
+*.iml
+.idea/
+target/
+node_modules/
