@@ -10,6 +10,6 @@ keycloak:
   server:
     contextPath: /auth
     adminUser:
-      username: bael-admin
-      password: pass
+      username: ${KEYCLOAK_ADMIN_USER:admin}
+      password: ${KEYCLOAK_ADMIN_PASSWORD:}
     realmImportFile: gliwson-realm.json
