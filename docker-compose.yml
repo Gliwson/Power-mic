@@ -9,6 +9,9 @@ services:
     build:
       context: ./authorization-server
       dockerfile: Dockerfile
+    environment:
+      KEYCLOAK_ADMIN_USER: ${KEYCLOAK_ADMIN_USER:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set KEYCLOAK_ADMIN_PASSWORD in .env}
     ports:
       - "8083:8083"
     networks:
@@ -24,7 +27,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://database:3306/powerStation?serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: "root"
-      SPRING_DATASOURCE_PASSWORD: "root"
+      SPRING_DATASOURCE_PASSWORD: "${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}"
       SPRING_REDIS_HOST: redis
       keycloak_auth-server-url: http://auth:8083/auth
     ports:
@@ -39,10 +42,9 @@ services:
 
   database:
     container_name: 'database'
-    image: 'mysql:latest'
+    image: 'mysql:8.0'
     environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_USER=root
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
       - MYSQL_DATABASE=powerStation
     ports:
       - "3306:3306"
